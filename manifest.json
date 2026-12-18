@@ -1,0 +1,16 @@
+
+{
+  "name": "Мой калькулятор",
+  "short_name": "Калькулятор",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4eaf4",
+  "theme_color": "#b879b0",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
