@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Мой калькулятор</title>
+
+<style>
+
+body {
+
+  background:#f4eaf4;
+
+  font-family:Arial;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  min-height:90vh;
+
+}
+
+main {
+
+  background:white;
+
+  padding:20px;
+
+  border-radius:25px;
+
+  width:300px;
+
+}
+
+h2 {text-align:center;color:#a65b9b;}
+
+input {
+
+  width:100%;
+
+  height:65px;
+
+  box-sizing:border-box;
+
+  font-size:28px;
+
+  text-align:right;
+
+  border:0;
+
+  background:#f8eff8;
+
+  border-radius:12px;
+
+  margin-bottom:12px;
+
+}
+
+section {
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:8px;
+
+}
+
+button {
+
+  height:60px;
+
+  border:0;
+
+  border-radius:13px;
+
+  background:#f1e1f0;
+
+  font-size:22px;
+
+}
+
+.op {background:#dcb9dc;}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h2>My Calculator</h2>
+
+<input id="screen" value="0" readonly>
+
+<section>
+
+<button onclick="clearAll()">AC</button>
+
+<button onclick="del()">⌫</button>
+
+<button class="op" onclick="add('/')">÷</button>
+
+<button class="op" onclick="add('*')">×</button>
+
+<button onclick="add('7')">7</button>
+
+<button onclick="add('8')">8</button>
+
+<button onclick="add('9')">9</button>
+
+<button class="op" onclick="add('-')">−</button>
+
+<button onclick="add('4')">4</button>
+
+<button onclick="add('5')">5</button>
+
+<button onclick="add('6')">6</button>
+
+<button class="op" onclick="add('+')">+</button>
+
+<button onclick="add('1')">1</button>
+
+<button onclick="add('2')">2</button>
+
+<button onclick="add('3')">3</button>
+
+<button class="op" onclick="calc()">=</button>
+
+<button onclick="add('0')">0</button>
+
+<button onclick="add('.')">.</button>
+
+<button onclick="clearAll()">C</button>
+
+<button onclick="add('(')">(</button>
+
+</section>
+
+</main>
+
+<script>
+
+const s=document.getElementById('screen');
+
+function add(v){
+
+if(s.value==='Ошибка')s.value='0';
+
+if(s.value==='0'&&/[0-9.(]/.test(v))s.value=v;
+
+else s.value+=v;
+
+}
+
+function clearAll(){s.value='0';}
+
+function del(){s.value=s.value.slice(0,-1)||'0';}
+
+function calc(){
+
+try{
+
+let e=s.value;
+
+if(!/^[0-9+\-*/().\s]+$/.test(e))throw 0;
+
+let r=Function('"use strict";return ('+e+')')();
+
+if(!Number.isFinite(r))throw 0;
+
+s.value=String(Number(r.toFixed(10)));
+
+}catch{s.value='Ошибка';}
+
+}
+
+</script>
+
+</body>
+
+</html>
